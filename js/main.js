@@ -8,6 +8,29 @@ const header = document.querySelector('header');
 const sections = document.querySelectorAll('.section');
 const navItems = document.querySelectorAll('.nav-links a');
 const contactForm = document.getElementById('contactForm');
+const themeToggle = document.getElementById('theme-toggle');
+
+// Theme Management
+const currentTheme = localStorage.getItem('theme');
+
+if (currentTheme) {
+    document.body.classList.add(currentTheme);
+    if (currentTheme === 'light-mode') {
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+    }
+}
+
+themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('light-mode');
+
+    if (document.body.classList.contains('light-mode')) {
+        localStorage.setItem('theme', 'light-mode');
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+    } else {
+        localStorage.setItem('theme', '');
+        themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+    }
+});
 
 // Toggle Mobile Navigation
 hamburger.addEventListener('click', () => {
@@ -39,11 +62,9 @@ navLinksItems.forEach(item => {
 // Header Scroll Effect
 window.addEventListener('scroll', () => {
     if (window.scrollY > 100) {
-        header.style.backgroundColor = 'rgba(8, 8, 33, 0.95)';
-        header.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.3)';
+        header.classList.add('header-scrolled');
     } else {
-        header.style.backgroundColor = 'rgba(8, 8, 33, 0.7)';
-        header.style.boxShadow = 'none';
+        header.classList.remove('header-scrolled');
     }
 });
 
