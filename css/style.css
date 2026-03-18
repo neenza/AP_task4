@@ -9,6 +9,37 @@
     --glass-effect: rgba(20, 24, 58, 0.5);
     --transition: all 0.3s ease-in-out;
     --glow-effect: 0 0 10px var(--primary-color), 0 0 20px rgba(0, 255, 255, 0.3);
+    --grid-color-1: rgba(6, 9, 36, 0.9);
+    --grid-color-2: transparent;
+    --header-bg: rgba(8, 8, 33, 0.7);
+    --header-scrolled-bg: rgba(8, 8, 33, 0.95);
+    --header-border: rgba(0, 255, 255, 0.1);
+    --overlay-bg: rgba(8, 8, 33, 0.7);
+    --project-image-bg: #1a1a4a;
+    --footer-bg: rgba(8, 8, 33, 0.9);
+    --input-bg: rgba(255, 255, 255, 0.05);
+    --nav-mobile-bg: rgba(8, 8, 33, 0.95);
+}
+
+body.light-mode {
+    --primary-color: #007bb5;
+    --secondary-color: #6d00ff;
+    --tertiary-color: #ff00aa;
+    --background-color: #f4f4f9;
+    --text-color: #333333;
+    --card-color: rgba(255, 255, 255, 0.8);
+    --glass-effect: rgba(255, 255, 255, 0.6);
+    --glow-effect: 0 0 10px rgba(0, 123, 181, 0.5), 0 0 20px rgba(0, 123, 181, 0.2);
+    --grid-color-1: rgba(220, 220, 230, 0.9);
+    --grid-color-2: transparent;
+    --header-bg: rgba(255, 255, 255, 0.8);
+    --header-scrolled-bg: rgba(255, 255, 255, 0.95);
+    --header-border: rgba(0, 0, 0, 0.1);
+    --overlay-bg: rgba(255, 255, 255, 0.8);
+    --project-image-bg: #e0e0e0;
+    --footer-bg: rgba(240, 240, 245, 0.9);
+    --input-bg: rgba(0, 0, 0, 0.05);
+    --nav-mobile-bg: rgba(255, 255, 255, 0.98);
 }
 
 /* Base Styles */
@@ -55,8 +86,8 @@ body {
     width: 200%;
     height: 200%;
     background-image: 
-        linear-gradient(rgba(6, 9, 36, 0.9) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(6, 9, 36, 0.9) 1px, transparent 1px);
+        linear-gradient(var(--grid-color-1) 1px, var(--grid-color-2) 1px),
+        linear-gradient(90deg, var(--grid-color-1) 1px, var(--grid-color-2) 1px);
     background-size: 30px 30px;
     transform: perspective(500px) rotateX(45deg);
     animation: gridMove 30s linear infinite;
@@ -118,8 +149,28 @@ header {
     top: 0;
     z-index: 1000;
     backdrop-filter: blur(10px);
-    background-color: rgba(8, 8, 33, 0.7);
-    border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+    background-color: var(--header-bg);
+    border-bottom: 1px solid var(--header-border);
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+header.header-scrolled {
+    background-color: var(--header-scrolled-bg);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.theme-toggle {
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin-left: 20px;
+    transition: var(--transition);
+}
+
+.theme-toggle:hover {
+    color: var(--primary-color);
 }
 
 .logo {
@@ -131,6 +182,11 @@ header {
 
 .highlight {
     color: var(--primary-color);
+}
+
+nav {
+    display: flex;
+    align-items: center;
 }
 
 .nav-links {
@@ -475,7 +531,7 @@ header {
     overflow: hidden;
     transition: var(--transition);
     transform: translateY(0);
-    border: 1px solid rgba(0, 255, 255, 0.1);
+    border: 1px solid var(--header-border);
     backdrop-filter: blur(5px);
 }
 
@@ -486,7 +542,7 @@ header {
 
 .project-image {
     height: 200px;
-    background-color: #1a1a4a;
+    background-color: var(--project-image-bg);
     position: relative;
     overflow: hidden;
     background-image: url('https://source.unsplash.com/random/400x200/?tech');
@@ -512,7 +568,7 @@ header {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(8, 8, 33, 0.7);
+    background: var(--overlay-bg);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -616,8 +672,8 @@ header {
 .form-group textarea {
     width: 100%;
     padding: 15px;
-    background-color: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(0, 255, 255, 0.1);
+    background-color: var(--input-bg);
+    border: 1px solid var(--header-border);
     border-radius: 5px;
     color: var(--text-color);
     font-family: 'Roboto', sans-serif;
@@ -655,8 +711,8 @@ header {
 footer {
     text-align: center;
     padding: 20px 0;
-    background-color: rgba(8, 8, 33, 0.9);
-    border-top: 1px solid rgba(0, 255, 255, 0.1);
+    background-color: var(--footer-bg);
+    border-top: 1px solid var(--header-border);
 }
 
 /* Media Queries */
@@ -681,7 +737,7 @@ footer {
         left: 0;
         width: 100%;
         height: 0;
-        background-color: rgba(8, 8, 33, 0.95);
+        background-color: var(--nav-mobile-bg);
         flex-direction: column;
         align-items: center;
         justify-content: center;
