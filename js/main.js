@@ -36,14 +36,38 @@ navLinksItems.forEach(item => {
     });
 });
 
+// Theme Toggle
+const themeToggle = document.getElementById('theme-toggle');
+const body = document.body;
+
+// Check for saved theme preference
+const currentTheme = localStorage.getItem('theme');
+if (currentTheme) {
+    body.classList.add(currentTheme);
+    if (currentTheme === 'light-mode') {
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+    }
+}
+
+themeToggle.addEventListener('click', () => {
+    body.classList.toggle('light-mode');
+
+    // Update icon and save preference
+    if (body.classList.contains('light-mode')) {
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        localStorage.setItem('theme', 'light-mode');
+    } else {
+        themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        localStorage.setItem('theme', '');
+    }
+});
+
 // Header Scroll Effect
 window.addEventListener('scroll', () => {
     if (window.scrollY > 100) {
-        header.style.backgroundColor = 'rgba(8, 8, 33, 0.95)';
-        header.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.3)';
+        header.classList.add('scrolled');
     } else {
-        header.style.backgroundColor = 'rgba(8, 8, 33, 0.7)';
-        header.style.boxShadow = 'none';
+        header.classList.remove('scrolled');
     }
 });
 
