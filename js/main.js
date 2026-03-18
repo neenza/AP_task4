@@ -8,6 +8,45 @@ const header = document.querySelector('header');
 const sections = document.querySelectorAll('.section');
 const navItems = document.querySelectorAll('.nav-links a');
 const contactForm = document.getElementById('contactForm');
+const themeToggle = document.getElementById('theme-toggle');
+
+// Theme Toggle functionality
+if (themeToggle) {
+    // Check for saved theme in localStorage
+    const savedTheme = localStorage.getItem('theme');
+    const icon = themeToggle.querySelector('i');
+
+    if (savedTheme === 'light') {
+        document.body.classList.add('light-mode');
+        icon.classList.remove('fa-sun');
+        icon.classList.add('fa-moon');
+    }
+
+    themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('light-mode');
+        const isLightMode = document.body.classList.contains('light-mode');
+
+        if (isLightMode) {
+            localStorage.setItem('theme', 'light');
+            icon.classList.remove('fa-sun');
+            icon.classList.add('fa-moon');
+            if (window.scrollY > 100) {
+                header.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+            } else {
+                header.style.backgroundColor = 'rgba(255, 255, 255, 0.6)';
+            }
+        } else {
+            localStorage.setItem('theme', 'dark');
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
+            if (window.scrollY > 100) {
+                header.style.backgroundColor = 'rgba(8, 8, 33, 0.95)';
+            } else {
+                header.style.backgroundColor = 'rgba(8, 8, 33, 0.7)';
+            }
+        }
+    });
+}
 
 // Toggle Mobile Navigation
 hamburger.addEventListener('click', () => {
@@ -39,10 +78,14 @@ navLinksItems.forEach(item => {
 // Header Scroll Effect
 window.addEventListener('scroll', () => {
     if (window.scrollY > 100) {
-        header.style.backgroundColor = 'rgba(8, 8, 33, 0.95)';
+        header.style.backgroundColor = document.body.classList.contains('light-mode')
+            ? 'rgba(255, 255, 255, 0.95)'
+            : 'rgba(8, 8, 33, 0.95)';
         header.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.3)';
     } else {
-        header.style.backgroundColor = 'rgba(8, 8, 33, 0.7)';
+        header.style.backgroundColor = document.body.classList.contains('light-mode')
+            ? 'rgba(255, 255, 255, 0.6)'
+            : 'rgba(8, 8, 33, 0.7)';
         header.style.boxShadow = 'none';
     }
 });
