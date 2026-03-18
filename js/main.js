@@ -36,13 +36,42 @@ navLinksItems.forEach(item => {
     });
 });
 
+// Theme Toggle
+const themeToggle = document.getElementById('theme-toggle');
+const themeIcon = themeToggle.querySelector('i');
+
+// Check for saved user preference, if any, on load of the website
+const currentTheme = localStorage.getItem('theme');
+if (currentTheme) {
+    document.body.classList.add(currentTheme);
+    if (currentTheme === 'light-mode') {
+        themeIcon.classList.remove('fa-sun');
+        themeIcon.classList.add('fa-moon');
+    }
+}
+
+themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('light-mode');
+
+    // Toggle icon
+    if (document.body.classList.contains('light-mode')) {
+        themeIcon.classList.remove('fa-sun');
+        themeIcon.classList.add('fa-moon');
+        localStorage.setItem('theme', 'light-mode');
+    } else {
+        themeIcon.classList.remove('fa-moon');
+        themeIcon.classList.add('fa-sun');
+        localStorage.setItem('theme', 'dark-mode'); // or remove item
+    }
+});
+
 // Header Scroll Effect
 window.addEventListener('scroll', () => {
     if (window.scrollY > 100) {
-        header.style.backgroundColor = 'rgba(8, 8, 33, 0.95)';
+        header.style.backgroundColor = 'var(--nav-bg-solid)';
         header.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.3)';
     } else {
-        header.style.backgroundColor = 'rgba(8, 8, 33, 0.7)';
+        header.style.backgroundColor = 'var(--nav-bg)';
         header.style.boxShadow = 'none';
     }
 });
