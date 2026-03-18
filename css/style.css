@@ -9,6 +9,23 @@
     --glass-effect: rgba(20, 24, 58, 0.5);
     --transition: all 0.3s ease-in-out;
     --glow-effect: 0 0 10px var(--primary-color), 0 0 20px rgba(0, 255, 255, 0.3);
+    --header-bg: rgba(8, 8, 33, 0.7);
+    --header-bg-scrolled: rgba(8, 8, 33, 0.95);
+    --grid-color: rgba(6, 9, 36, 0.9);
+}
+
+body.light-mode {
+    --primary-color: #0088ff;
+    --secondary-color: #6d00ff;
+    --tertiary-color: #ff00aa;
+    --background-color: #f0f0f5;
+    --text-color: #1a1a2e;
+    --card-color: rgba(255, 255, 255, 0.8);
+    --glass-effect: rgba(255, 255, 255, 0.5);
+    --glow-effect: 0 0 10px var(--primary-color), 0 0 20px rgba(0, 136, 255, 0.3);
+    --header-bg: rgba(240, 240, 245, 0.7);
+    --header-bg-scrolled: rgba(240, 240, 245, 0.95);
+    --grid-color: rgba(200, 200, 215, 0.9);
 }
 
 /* Base Styles */
@@ -55,8 +72,8 @@ body {
     width: 200%;
     height: 200%;
     background-image: 
-        linear-gradient(rgba(6, 9, 36, 0.9) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(6, 9, 36, 0.9) 1px, transparent 1px);
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
     background-size: 30px 30px;
     transform: perspective(500px) rotateX(45deg);
     animation: gridMove 30s linear infinite;
@@ -118,8 +135,29 @@ header {
     top: 0;
     z-index: 1000;
     backdrop-filter: blur(10px);
-    background-color: rgba(8, 8, 33, 0.7);
+    background-color: var(--header-bg);
     border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+header.scrolled {
+    background-color: var(--header-bg-scrolled);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.theme-toggle {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin-left: 20px;
+    transition: var(--transition);
+}
+
+.theme-toggle:hover {
+    color: var(--primary-color);
+    transform: scale(1.1);
 }
 
 .logo {
@@ -655,7 +693,7 @@ header {
 footer {
     text-align: center;
     padding: 20px 0;
-    background-color: rgba(8, 8, 33, 0.9);
+    background-color: var(--header-bg-scrolled);
     border-top: 1px solid rgba(0, 255, 255, 0.1);
 }
 
@@ -681,7 +719,7 @@ footer {
         left: 0;
         width: 100%;
         height: 0;
-        background-color: rgba(8, 8, 33, 0.95);
+        background-color: var(--header-bg-scrolled);
         flex-direction: column;
         align-items: center;
         justify-content: center;
